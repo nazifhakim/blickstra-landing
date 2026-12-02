@@ -1,29 +1,53 @@
-import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import localFont from 'next/font/local'
 import { Providers } from '@/components/Providers'
+import { messages } from '@/lib/messages'
+import { SITE_URL } from '@/lib/site'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+// Self-hosted variable fonts (SIL OFL): no request to Google at build or run time.
+const inter = localFont({
+  src: './fonts/Inter-latin.woff2',
+  variable: '--font-inter',
+  weight: '100 900',
+  display: 'swap',
+})
+const mono = localFont({
+  src: './fonts/JetBrainsMono-latin.woff2',
+  variable: '--font-mono',
+  weight: '100 800',
+  display: 'swap',
+})
+
+const en = messages.en.meta
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://blickstra.com'),
-  title: 'Blickstra — Strategic Tender Intelligence for Malaysian Contractors',
-  description: 'AI-powered tender intelligence. Monitor 10 government portals automatically. Get alerted only when tenders match your company profile.',
+  metadataBase: new URL(SITE_URL),
+  title: en.title,
+  description: en.description,
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'Blickstra — Strategic Tender Intelligence',
-    description: 'AI-powered tender intelligence for Malaysian contractors',
-    url: 'https://blickstra.com',
+    title: en.title,
+    description: en.description,
+    url: SITE_URL,
     siteName: 'Blickstra',
-    images: [{ url: '/og.png', width: 1200, height: 630 }],
+    type: 'website',
+    locale: 'en_MY',
   },
-  twitter: { card: 'summary_large_image' },
+  twitter: { card: 'summary_large_image', title: en.title, description: en.description },
   icons: { icon: '/favicon.svg' },
+}
+
+export const viewport: Viewport = {
+  themeColor: '#ffffff',
+  width: 'device-width',
+  initialScale: 1,
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} font-sans antialiased bg-white text-zinc-900`}>
+    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
+      <body className="bg-white font-sans text-ink antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>

@@ -4,13 +4,48 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
-@layer utilities {
-  .gradient-emerald {
-    @apply bg-gradient-to-r from-emerald-500 to-emerald-400 bg-clip-text text-transparent;
+body {
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #3ecf8e;
+  color: #0d1a12;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
   }
-  .section-padding {
-    @apply px-6 py-20 md:py-28;
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink-mute;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2.5 text-sm font-medium transition-colors
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500;
+  }
+  .btn-primary {
+    @apply btn bg-emerald-400 text-night hover:bg-emerald-300 active:bg-emerald-500;
+  }
+  .btn-outline {
+    @apply btn border border-hairline-strong bg-white text-ink hover:border-ink hover:bg-canvas-soft;
+  }
+  .btn-night {
+    @apply btn bg-night text-white hover:bg-night-raised;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

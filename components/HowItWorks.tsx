@@ -1,63 +1,91 @@
 'use client'
 
-import Image from 'next/image'
-import { useLang } from '@/lib/language-context'
+import { useT } from '@/lib/language-context'
+import { Reveal } from '@/components/Reveal'
+import { EligibilityBadge } from '@/components/Badge'
 
-const icons = [
-  '/brand/icons/ic-profile.svg',
-  '/brand/icons/ic-scan.svg',
-  '/brand/icons/ic-alert.svg',
-]
-
-const t = {
-  en: {
-    label: 'How It Works',
-    heading: 'From profile to opportunity in 3 steps',
-    steps: [
-      { n: '01', title: 'Build Your Profile', desc: 'Upload your CIDB cert, company profile, and MOF registration. Our AI extracts your capabilities, CIDB grade, and Kod Bidang automatically.' },
-      { n: '02', title: 'We Scan Everything', desc: "Blickstra monitors 10 Malaysian government portals twice daily — JKR, MOH, TNB, KWSP, TenderDirect, and more — so you don't have to." },
-      { n: '03', title: 'Get Matched & Alerted', desc: 'When a tender scores above your threshold, you get an instant Telegram alert with the title, estimated value, deadline, and AI match score.' },
-    ],
-  },
-  bm: {
-    label: 'Cara Kerjanya',
-    heading: 'Dari profil ke peluang dalam 3 langkah',
-    steps: [
-      { n: '01', title: 'Bina Profil Anda', desc: 'Muat naik sijil CIDB, profil syarikat, dan pendaftaran MOF anda. AI kami mengekstrak keupayaan, gred CIDB, dan Kod Bidang anda secara automatik.' },
-      { n: '02', title: 'Kami Pantau Semua', desc: 'Blickstra memantau 10 portal kerajaan Malaysia dua kali sehari — JKR, MOH, TNB, KWSP, TenderDirect, dan lagi — supaya anda tidak perlu.' },
-      { n: '03', title: 'Dapat Padanan & Amaran', desc: 'Apabila tender mendapat skor melebihi had anda, anda menerima amaran Telegram segera dengan tajuk, nilai anggaran, tarikh akhir, dan skor padanan AI.' },
-    ],
-  },
+/** Small illustrative visuals for each step. Sample values only. */
+function StepVisual({ index }: { index: number }) {
+  const labels = useT().pane.labels
+  if (index === 0) {
+    return (
+      <div className="rounded-lg border border-hairline bg-white p-4 shadow-lift">
+        <div className="flex items-center justify-between gap-2">
+          <p className="truncate text-[13px] font-medium text-ink">SAMPLE ELECTRICAL SDN BHD</p>
+          <span className="rounded-[4px] bg-night px-1.5 py-0.5 font-mono text-[10px] text-emerald-400">G7</span>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {['E04 · G7', 'E11 · G5', 'M15 · G3', 'B04 · G4'].map(c => (
+            <span key={c} className="rounded-[4px] bg-canvas-soft px-1.5 py-0.5 font-mono text-[11px] text-ink-soft ring-1 ring-hairline">
+              {c}
+            </span>
+          ))}
+        </div>
+      </div>
+    )
+  }
+  if (index === 1) {
+    return (
+      <div className="rounded-lg border border-hairline bg-white p-4 shadow-lift">
+        <div className="flex flex-wrap gap-1.5">
+          {['Electrical', 'transformer', 'UPS', 'switchgear', 'pam air', 'genset'].map((k, i) => (
+            <span
+              key={k}
+              className={`rounded-full px-2.5 py-1 text-[12px] font-medium ${i === 0 ? 'bg-night text-white' : 'bg-canvas-soft text-ink-soft ring-1 ring-hairline'}`}
+            >
+              {k}
+            </span>
+          ))}
+        </div>
+      </div>
+    )
+  }
+  return (
+    <div className="space-y-2 rounded-lg border border-hairline bg-white p-4 shadow-lift">
+      <div className="flex items-center justify-between">
+        <EligibilityBadge label="qualified" text={labels.qualified} tone="light" />
+        <span className="font-mono text-[12px] text-ink-soft">2</span>
+      </div>
+      <div className="flex items-center justify-between">
+        <EligibilityBadge label="worth" text={labels.worth} tone="light" />
+        <span className="font-mono text-[12px] text-ink-soft">5</span>
+      </div>
+      <div className="flex items-center justify-between">
+        <EligibilityBadge label="not" text={labels.not} tone="light" />
+        <span className="font-mono text-[12px] text-ink-soft">1</span>
+      </div>
+    </div>
+  )
 }
 
 export function HowItWorks() {
-  const { lang } = useLang()
-  const s = t[lang]
-
+  const t = useT().how
   return (
-    <section id="how-it-works" className="py-20 md:py-28 px-6 bg-white">
-      <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-14">
-          <p className="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-3">{s.label}</p>
-          <h2 className="text-3xl md:text-4xl font-medium text-zinc-900 tracking-tight">{s.heading}</h2>
-        </div>
-        <div className="grid md:grid-cols-3 gap-8">
-          {s.steps.map((step, i) => (
-            <div key={step.n} className="relative">
-              {i < s.steps.length - 1 && (
-                <div className="hidden md:block absolute top-8 left-full w-full h-px border-t-2 border-dashed border-zinc-200 -translate-x-1/2 z-0" />
-              )}
-              <div className="relative z-10">
-                <div className="flex items-center gap-3 mb-4">
-                  <Image src={icons[i]} alt={step.title} width={56} height={56} className="rounded-2xl flex-shrink-0" />
-                  <span className="text-3xl font-black text-zinc-100 font-mono">{step.n}</span>
+    <section id="how" className="border-t border-hairline bg-canvas-soft py-24 sm:py-32">
+      <div className="container-page">
+        <Reveal className="max-w-3xl">
+          <p className="eyebrow">{t.label}</p>
+          <h2 className="mt-4 text-3xl font-medium tracking-display text-ink sm:text-5xl sm:leading-[1.08]">{t.heading}</h2>
+        </Reveal>
+
+        <ol className="mt-14 grid gap-6 md:grid-cols-3 md:gap-8">
+          {t.steps.map((s, i) => (
+            <li key={s.n}>
+              <Reveal delay={i * 0.08} className="flex h-full flex-col">
+                <div className="mb-6 flex items-center gap-3">
+                  <span className="font-mono text-[13px] font-medium text-emerald-700">{s.n}</span>
+                  <span className="h-px flex-1 bg-hairline-strong" aria-hidden />
                 </div>
-                <h3 className="text-lg font-medium text-zinc-900 mb-3">{step.title}</h3>
-                <p className="text-sm text-zinc-500 leading-relaxed">{step.desc}</p>
-              </div>
-            </div>
+                <div className="min-h-[104px]">
+                  <StepVisual index={i} />
+                </div>
+                <h3 className="mt-6 text-xl font-medium tracking-tight2 text-ink">{s.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-mute">{s.body}</p>
+                <p className="mt-4 font-mono text-[11px] text-ink-faint">{s.note}</p>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )

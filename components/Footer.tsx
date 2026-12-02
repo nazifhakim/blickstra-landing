@@ -1,86 +1,49 @@
 'use client'
 
-import Link from 'next/link'
-import Image from 'next/image'
-import { useLang } from '@/lib/language-context'
-
-const t = {
-  en: {
-    tagline: 'Strategic Tender Intelligence\nfor Malaysian Contractors',
-    product: 'Product',
-    company: 'Company',
-    legal: 'Legal',
-    productLinks: [['#features','Features'],['#portals','Portals'],['#pricing','Pricing'],['#faq','FAQ']],
-    companyLinks: [['#','About'],['#','Contact'],['#','Changelog']],
-    legalLinks: [['#','Privacy Policy'],['#','Terms of Service'],['#','PDPA Notice']],
-    copyright: '© 2026 Blickstra. All rights reserved. · Kuala Lumpur, Malaysia',
-    portals: '10 portals live',
-  },
-  bm: {
-    tagline: 'Risikan Tender Strategik\nuntuk Kontraktor Malaysia',
-    product: 'Produk',
-    company: 'Syarikat',
-    legal: 'Undang-undang',
-    productLinks: [['#features','Ciri-ciri'],['#portals','Portal'],['#pricing','Harga'],['#faq','Soalan']],
-    companyLinks: [['#','Tentang Kami'],['#','Hubungi'],['#','Perubahan']],
-    legalLinks: [['#','Dasar Privasi'],['#','Terma Perkhidmatan'],['#','Notis PDPA']],
-    copyright: '© 2026 Blickstra. Hak cipta terpelihara. · Kuala Lumpur, Malaysia',
-    portals: '10 portal aktif',
-  },
-}
+import { useT } from '@/lib/language-context'
+import { resolveHref } from '@/lib/site'
+import { Logo } from '@/components/Logo'
+import { LangToggle } from '@/components/LangToggle'
 
 export function Footer() {
-  const { lang } = useLang()
-  const s = t[lang]
-
+  const t = useT().footer
   return (
-    <footer className="bg-zinc-950 text-zinc-400">
-      <div className="max-w-6xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
-          {/* Brand */}
-          <div className="col-span-2">
-            <div className="flex items-center gap-2 mb-4">
-              <Image src="/brand/blickstra-mark.svg" alt="Blickstra" width={28} height={28} className="rounded-md" />
-              <span className="font-medium text-white">Blickstra</span>
-            </div>
-            <p className="text-sm leading-relaxed mb-4 whitespace-pre-line">{s.tagline}</p>
-            <p className="text-xs text-zinc-600">hello@blickstra.my</p>
-          </div>
-
+    <footer className="border-t border-hairline bg-white">
+      <div className="container-page py-14">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
           <div>
-            <h4 className="text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-4">{s.product}</h4>
-            <ul className="space-y-3 text-sm">
-              {s.productLinks.map(([h, l]) => (
-                <li key={h}><Link href={h} className="hover:text-white transition-colors">{l}</Link></li>
+            <Logo />
+            <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-ink-mute">{t.tagline}</p>
+            <LangToggle className="mt-6" />
+          </div>
+          <nav aria-label={t.product}>
+            <h3 className="eyebrow">{t.product}</h3>
+            <ul className="mt-4 space-y-2.5">
+              {t.productLinks.map(l => (
+                <li key={l.href}>
+                  <a href={l.href} className="text-[14px] text-ink-soft transition-colors hover:text-ink">
+                    {l.label}
+                  </a>
+                </li>
               ))}
             </ul>
-          </div>
-
-          <div>
-            <h4 className="text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-4">{s.company}</h4>
-            <ul className="space-y-3 text-sm">
-              {s.companyLinks.map(([h, l]) => (
-                <li key={l}><Link href={h} className="hover:text-white transition-colors">{l}</Link></li>
+          </nav>
+          <nav aria-label={t.account}>
+            <h3 className="eyebrow">{t.account}</h3>
+            <ul className="mt-4 space-y-2.5">
+              {t.accountLinks.map(l => (
+                <li key={l.label}>
+                  <a href={resolveHref(l.href)} className="text-[14px] text-ink-soft transition-colors hover:text-ink">
+                    {l.label}
+                  </a>
+                </li>
               ))}
             </ul>
-          </div>
-
-          <div>
-            <h4 className="text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-4">{s.legal}</h4>
-            <ul className="space-y-3 text-sm">
-              {s.legalLinks.map(([h, l]) => (
-                <li key={l}><Link href={h} className="hover:text-white transition-colors">{l}</Link></li>
-              ))}
-            </ul>
-          </div>
+          </nav>
         </div>
-
-        <div className="border-t border-zinc-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-600">
-          <p>{s.copyright}</p>
-          <div className="flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>{s.portals}</span>
-          </div>
+        <div className="mt-12 flex flex-col gap-2 border-t border-hairline pt-6 text-[12.5px] text-ink-mute sm:flex-row sm:items-center sm:justify-between">
+          <p>{t.copyright}</p>
+          <p>{t.source}</p>
         </div>
       </div>
     </footer>

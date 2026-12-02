@@ -1,59 +1,41 @@
 'use client'
 
-import Image from 'next/image'
-import { useLang } from '@/lib/language-context'
+import { BarChart3, BellRing, Copy, Languages, Mail, ShieldCheck } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { useT } from '@/lib/language-context'
+import { Reveal } from '@/components/Reveal'
 
-const icons = [
-  '/brand/icons/ic-ai-matching.svg',
-  '/brand/icons/ic-telegram.svg',
-  '/brand/icons/ic-dashboard.svg',
-  '/brand/icons/ic-document-analysis.svg',
-]
-
-const t = {
-  en: {
-    label: 'Features',
-    heading: 'Everything you need to win more contracts',
-    features: [
-      { title: 'AI Matching', desc: "Upload your company profile once. Blickstra's AI scores every tender against your CIDB grade, MOF Kod Bidang, and capabilities. Only relevant tenders reach you." },
-      { title: 'Instant Telegram Alerts', desc: 'Get notified the moment a matching tender is published. Not daily digests — real-time alerts straight to your Telegram when the score exceeds your threshold.' },
-      { title: 'Smart Dashboard', desc: 'Track all opportunities in one place. Filter by portal, score, deadline, or category. Never lose track of a promising tender again.' },
-      { title: 'Document Analysis', desc: 'Upload your CIDB cert and company profile. Our AI auto-extracts your capabilities and recommends keywords — no manual setup needed.' },
-    ],
-  },
-  bm: {
-    label: 'Ciri-ciri',
-    heading: 'Semua yang anda perlukan untuk memenangi lebih banyak kontrak',
-    features: [
-      { title: 'Padanan AI', desc: 'Muat naik profil syarikat anda sekali. AI Blickstra menilai setiap tender berbanding gred CIDB, Kod Bidang MOF, dan keupayaan anda. Hanya tender relevan sampai kepada anda.' },
-      { title: 'Amaran Telegram Segera', desc: 'Terima pemberitahuan serta-merta apabila tender yang sepadan diterbitkan. Bukan digest harian — amaran masa nyata terus ke Telegram anda apabila skor melebihi had anda.' },
-      { title: 'Papan Pemuka Pintar', desc: 'Jejak semua peluang di satu tempat. Tapis mengikut portal, skor, tarikh akhir, atau kategori. Jangan lagi terlepas tender yang menjanjikan.' },
-      { title: 'Analisis Dokumen', desc: 'Muat naik sijil CIDB dan profil syarikat anda. AI kami mengekstrak keupayaan anda secara automatik dan mengesyorkan kata kunci — tiada persediaan manual diperlukan.' },
-    ],
-  },
-}
+const icons = [ShieldCheck, Copy, Languages, Mail, BellRing, BarChart3]
 
 export function Features() {
-  const { lang } = useLang()
-  const s = t[lang]
-
+  const t = useT().features
   return (
-    <section id="features" className="py-20 md:py-28 px-6 bg-zinc-50">
-      <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-14">
-          <p className="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-3">{s.label}</p>
-          <h2 className="text-3xl md:text-4xl font-medium text-zinc-900 tracking-tight">{s.heading}</h2>
-        </div>
-        <div className="grid md:grid-cols-2 gap-6">
-          {s.features.map((f, i) => (
-            <div key={f.title} className="bg-white rounded-2xl border border-zinc-200 p-7 hover:shadow-md transition-shadow">
-              <div className="mb-4">
-                <Image src={icons[i]} alt={f.title} width={56} height={56} className="rounded-xl" />
-              </div>
-              <h3 className="text-lg font-medium text-zinc-900 mb-3">{f.title}</h3>
-              <p className="text-sm text-zinc-500 leading-relaxed">{f.desc}</p>
-            </div>
-          ))}
+    <section id="features" className="py-24 sm:py-32">
+      <div className="container-page">
+        <Reveal className="max-w-3xl">
+          <p className="eyebrow">{t.label}</p>
+          <h2 className="mt-4 text-3xl font-medium tracking-display text-ink sm:text-5xl sm:leading-[1.08]">{t.heading}</h2>
+        </Reveal>
+
+        <div className="mt-14 grid gap-4 md:grid-cols-3">
+          {t.items.map((f, i) => {
+            const Icon = icons[i]
+            const pro = i === 4 || i === 5
+            return (
+              <Reveal key={f.title} delay={(i % 3) * 0.06} className={cn(f.wide && 'md:col-span-2')}>
+                <article className={cn('flex h-full flex-col rounded-lg border p-7 sm:p-8', pro ? 'border-night bg-night text-white' : 'border-hairline bg-white')}>
+                  <div className="flex items-center justify-between">
+                    <span className={cn('flex h-9 w-9 items-center justify-center rounded-sm', pro ? 'bg-emerald-400 text-night' : 'bg-canvas-soft text-ink ring-1 ring-hairline')}>
+                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden />
+                    </span>
+                    <span className={cn('font-mono text-[10px] uppercase tracking-[0.12em]', pro ? 'text-emerald-400' : 'text-ink-faint')}>{f.tag}</span>
+                  </div>
+                  <h3 className={cn('mt-8 text-xl font-medium tracking-tight2', pro ? 'text-white' : 'text-ink')}>{f.title}</h3>
+                  <p className={cn('mt-2.5 max-w-xl text-[15px] leading-relaxed', pro ? 'text-white/65' : 'text-ink-mute')}>{f.body}</p>
+                </article>
+              </Reveal>
+            )
+          })}
         </div>
       </div>
     </section>
