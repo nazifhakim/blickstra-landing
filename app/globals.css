@@ -49,3 +49,6 @@ summary::-webkit-details-marker{display:none}
 .py,#pricing:has(#bill-y:checked) .pm{display:none}
 #pricing:has(#bill-y:checked) .py{display:block}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.logo{display:flex}
+.logo img{height:28px;width:auto}
+@media (max-width:760px){.logo img{height:24px}}
