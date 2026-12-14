@@ -1,33 +1,9 @@
-import { Navbar } from '@/components/Navbar'
-import { Hero } from '@/components/Hero'
-import { Proof } from '@/components/Proof'
-import { Compare } from '@/components/Compare'
-import { HowItWorks } from '@/components/HowItWorks'
-import { Features } from '@/components/Features'
-import { Portals } from '@/components/Portals'
-import { Pricing } from '@/components/Pricing'
-import { FAQ } from '@/components/FAQ'
-import { Contact } from '@/components/Contact'
-import { CTA } from '@/components/CTA'
-import { Footer } from '@/components/Footer'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+// The page is the Sample B mockup as static markup. Edit app/landing.html and app/globals.css.
+const html = readFileSync(join(process.cwd(), 'app/landing.html'), 'utf8')
 
 export default function Home() {
-  return (
-    <>
-      <Navbar />
-      <main>
-        <Hero />
-        <Proof />
-        <Compare />
-        <HowItWorks />
-        <Features />
-        <Portals />
-        <Pricing />
-        <FAQ />
-        <Contact />
-        <CTA />
-      </main>
-      <Footer />
-    </>
-  )
+  return <div dangerouslySetInnerHTML={{ __html: html }} />
 }
